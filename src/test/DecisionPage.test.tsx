@@ -14,9 +14,11 @@ const mockSub = {
   user_decision: 'pending' as const,
 }
 
+const mockMutate = vi.fn((_args: unknown, { onSuccess }: { onSuccess: () => void }) => onSuccess())
+
 vi.mock('../hooks/useSubscriptions', () => ({
   useSubscriptions: () => ({ subscriptions: [mockSub], isLoading: false }),
-  useUpdateDecision: () => ({ mutate: vi.fn(), isPending: false }),
+  useUpdateDecision: () => ({ mutate: mockMutate, isPending: false }),
 }))
 
 function wrapper({ children }: { children: React.ReactNode }) {
@@ -38,11 +40,21 @@ describe('DecisionPage', () => {
     expect(screen.getByRole('button', { name: /계속 쓸게요/i })).toBeInTheDocument()
   })
 
-  it('취소 버튼 클릭 시 오류 없이 동작한다', () => {
+  it('취소 클릭 후 절약 금액이 표시된다', () => {
     render(<DecisionPage />, { wrapper })
-    const cancelButton = screen.getByRole('button', { name: /취소했어요/i })
-    fireEvent.click(cancelButton)
-    // mutate is called (vi.fn does nothing), page stays on initial view
-    expect(cancelButton).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /취소했어요/i }))
+    expect(screen.getByText(/15,000원 아꼈어요/)).toBeInTheDocument()
+  })
+
+  it('취소 클릭 후 목록으로 버튼이 표시된다', () => {
+    render(<DecisionPage />, { wrapper })
+    fireEvent.click(screen.getByRole('button', { name: /취소했어요/i }))
+    expect(screen.getByRole('button', { name: /목록으로/i })).toBeInTheDocument()
+  })
+
+  it('계속 클릭 후 유료 이용 안내가 표시된다', () => {
+    render(<DecisionPage />, { wrapper })
+    fireEvent.click(screen.getByRole('button', { name: /계속 쓸게요/i }))
+    expect(screen.getByText(/유료 이용이 시작돼요/)).toBeInTheDocument()
   })
 })

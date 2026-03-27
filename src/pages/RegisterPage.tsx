@@ -55,7 +55,7 @@ export default function RegisterPage() {
         </div>
         <div>
           <Label className="text-sm font-medium text-gray-700 mb-1 block">
-            월 구독 가격 <span className="text-gray-400 font-normal">(선택)</span>
+            월 이용료 <span className="text-gray-400 font-normal">(선택)</span>
           </Label>
           <p className="text-xs text-blue-500 mb-2">입력하면 총 얼마나 아꼈는지 알려드려요!</p>
           <div className="relative">

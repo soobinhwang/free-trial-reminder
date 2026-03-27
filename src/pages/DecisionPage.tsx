@@ -13,7 +13,7 @@ export default function DecisionPage() {
   const subscription = subscriptions.find((s) => s.id === id)
 
   if (!subscription) {
-    return <div className="flex items-center justify-center min-h-screen"><p className="text-gray-400">구독을 찾을 수 없어요</p></div>
+    return <div className="flex items-center justify-center min-h-screen"><p className="text-gray-400">서비스를 찾을 수 없어요</p></div>
   }
 
   function handleDecision(decision: 'cancel' | 'continue') {
@@ -32,7 +32,7 @@ export default function DecisionPage() {
         {subscription.monthly_price ? (
           <p className="text-xl font-semibold text-blue-500 mb-2">{subscription.monthly_price.toLocaleString()}원 아꼈어요</p>
         ) : (
-          <p className="text-lg text-gray-600 mb-2">구독을 취소했어요</p>
+          <p className="text-lg text-gray-600 mb-2">무료체험을 취소했어요</p>
         )}
         <p className="text-sm text-gray-400 mb-10">{subscription.service_name} 무료체험을 취소했어요.</p>
         <Button onClick={() => navigate('/list')} className="w-full max-w-sm h-14 text-base font-semibold bg-blue-500 text-white rounded-2xl">목록으로</Button>
@@ -45,7 +45,7 @@ export default function DecisionPage() {
       <div className="flex flex-col items-center justify-center min-h-screen px-6 text-center bg-white">
         <div className="text-5xl mb-6">✅</div>
         <h2 className="text-xl font-bold text-gray-900 mb-3">계속 사용하기로 했어요</h2>
-        <p className="text-sm text-gray-400 mb-10">{subscription.service_name} 구독이 이어져요.</p>
+        <p className="text-sm text-gray-400 mb-10">{subscription.service_name} 유료 이용이 시작돼요.</p>
         <Button onClick={() => navigate('/list')} className="w-full max-w-sm h-14 text-base font-semibold bg-blue-500 text-white rounded-2xl">목록으로</Button>
       </div>
     )
