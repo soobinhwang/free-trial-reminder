@@ -7,3 +7,47 @@
 - granite.config.ts created
 - index.html updated (user-scalable=no)
 - feature_list.json created
+
+### Task 2: TypeScript 타입 + Supabase 스키마
+- Status: completed
+- src/types/subscription.ts created
+- Subscription, UserDecision types defined
+
+### Task 3: Supabase 클라이언트 + UUID 유저 식별
+- Status: completed
+- src/lib/supabase.ts created
+- src/lib/userId.ts created (localStorage UUID)
+
+### Task 4: useSubscriptions 훅 (CRUD)
+- Status: completed
+- src/hooks/useSubscriptions.ts created
+- useSubscriptions, useAddSubscription, useDeleteSubscription, useUpdateDecision hooks
+
+### Task 5: IntroPage
+- Status: completed
+- src/pages/IntroPage.tsx created
+- 앱 이름 + 시작 버튼 UI
+
+### Task 6: RegisterPage
+- Status: completed
+- src/pages/RegisterPage.tsx created
+- 서비스 이름, 종료일, 월 금액 입력 폼
+
+### Task 7: SubscriptionCard + ListPage
+- Status: completed
+- src/components/SubscriptionCard.tsx created
+- src/pages/ListPage.tsx created
+- 구독 목록 + 삭제 기능
+
+### Task 8: DecisionPage
+- Status: completed
+- src/pages/DecisionPage.tsx created
+- src/test/DecisionPage.test.tsx created
+- 취소/계속 결정 UI, 절약 금액 표시
+
+### Task 9: App 라우팅 연결
+- Status: completed
+- src/App.tsx updated with all routes
+- All 18 tests passing
+- Production build successful
+- feature_list.json updated (구독 등록 폼, 구독 목록, 취소/계속 + 절약 금액 passes: true)

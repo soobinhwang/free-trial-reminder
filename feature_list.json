@@ -1,9 +1,9 @@
 {
   "features": [
     { "name": "프로젝트 초기화", "passes": true },
-    { "name": "구독 등록 폼", "passes": false },
-    { "name": "구독 목록", "passes": false },
-    { "name": "취소/계속 + 절약 금액", "passes": false },
+    { "name": "구독 등록 폼", "passes": true },
+    { "name": "구독 목록", "passes": true },
+    { "name": "취소/계속 + 절약 금액", "passes": true },
     { "name": "푸시 알림 스케줄러", "passes": false }
   ]
 }
