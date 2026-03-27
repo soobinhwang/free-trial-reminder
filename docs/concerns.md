@@ -6,11 +6,29 @@
 
 ## 🔴 Critical (출시 전 반드시 해결)
 
-_없음_
+### [C-005] @apps-in-toss/web-framework SDK 통합 미완성
+- **발생**: appintoss-nongame-launch-checklist 점검 중
+- **내용**: `granite.config.ts`는 생성됐지만 SDK가 앱에 실제로 연결되지 않음.
+  - `vite.config.ts`에 프레임워크 Vite 플러그인 없음
+  - `main.tsx`에 SDK 초기화 없음
+  - NavigationBar가 토스 앱에서 실제로 렌더링되지 않음
+- **영향**: 토스 앱에서 열면 상단 내비게이션 바 동작 안 함 → **반려 확실**
+- **해결 방법**: `with-navigation-bar` Robin 예제 참고하여 SDK 연동 추가
+- **상태**: 🔴 Open
 
 ---
 
 ## 🟡 Important (출시 전 해결 권장)
+
+### [C-006] "구독" 워딩 심사 리스크
+- **발생**: appintoss-nongame-launch-checklist 점검 중
+- **내용**: 앱인토스 규칙 "실제 구독이 아닌데 '구독' 표현 금지"에 걸릴 수 있음. 우리 앱은 구독 관리 앱이라 맥락상 괜찮을 가능성 높지만 리스크 존재.
+  - "월 구독 가격" → "월 이용료"로 교체 권장
+  - "구독을 취소했어요" → "무료체험을 취소했어요"
+  - "구독이 이어져요" → "유료 이용이 시작돼요"
+- **영향**: 심사 반려 가능성 (낮음~중간)
+- **해결 방법**: 텍스트 교체
+- **상태**: 🔴 Open
 
 ### [C-001] DecisionPage 절약 금액 테스트 미완성
 - **발생**: Task 8 구현 중
