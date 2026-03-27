@@ -30,12 +30,12 @@ export default function RegisterPage() {
 
   return (
     <div className="flex flex-col min-h-screen px-6 pt-8 pb-6 bg-white">
-      <h2 className="text-xl font-bold text-gray-900 mb-8">무료체험 등록</h2>
+      <h2 className="text-xl font-bold text-gray-900 mb-8">새 서비스 등록</h2>
       <div className="flex flex-col gap-6 flex-1">
         <div>
           <Label className="text-sm font-medium text-gray-700 mb-2 block">서비스 이름</Label>
           <Input
-            placeholder="서비스 이름 (예: 넷플릭스)"
+            placeholder="예: 넷플릭스"
             value={serviceName}
             onChange={(e) => setServiceName(e.target.value)}
             className="h-12 text-base"
@@ -54,10 +54,9 @@ export default function RegisterPage() {
           />
         </div>
         <div>
-          <Label className="text-sm font-medium text-gray-700 mb-1 block">
+          <Label className="text-sm font-medium text-gray-700 mb-2 block">
             월 이용료 <span className="text-gray-400 font-normal">(선택)</span>
           </Label>
-          <p className="text-xs text-blue-500 mb-2">입력하면 총 얼마나 아꼈는지 알려드려요!</p>
           <div className="relative">
             <Input
               type="number"
@@ -68,6 +67,7 @@ export default function RegisterPage() {
             />
             <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">원</span>
           </div>
+          <p className="text-xs text-blue-500 mt-2">입력하면 총 얼마나 아꼈는지 알려드려요!</p>
         </div>
       </div>
       <Button
