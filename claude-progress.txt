@@ -1,0 +1,9 @@
+# Claude Progress Log
+
+## Session: 2026-03-27
+### Task 1: 프로젝트 초기화
+- Status: completed
+- Template files copied to root
+- granite.config.ts created
+- index.html updated (user-scalable=no)
+- feature_list.json created
