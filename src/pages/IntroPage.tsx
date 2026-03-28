@@ -1,12 +1,24 @@
+import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 
 export default function IntroPage() {
   const navigate = useNavigate()
 
+  useEffect(() => {
+    if (localStorage.getItem('hasVisited')) {
+      navigate('/list', { replace: true })
+    }
+  }, [navigate])
+
+  function handleStart() {
+    localStorage.setItem('hasVisited', 'true')
+    navigate('/list')
+  }
+
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen px-6 text-center bg-white">
-      <div className="w-20 h-20 bg-blue-500 rounded-2xl flex items-center justify-center mb-8">
+    <div className="flex flex-col items-center justify-center min-h-screen px-6 text-center bg-gray-50">
+      <div className="w-20 h-20 bg-primary rounded-2xl flex items-center justify-center mb-8">
         <span className="text-white text-3xl">🔔</span>
       </div>
       <h1 className="text-2xl font-bold text-gray-900 mb-3">
@@ -21,8 +33,8 @@ export default function IntroPage() {
         그때까지 마음껏 쓰세요!
       </p>
       <Button
-        onClick={() => navigate('/list')}
-        className="w-full max-w-sm h-14 text-base font-semibold bg-blue-500 hover:bg-blue-600 text-white rounded-2xl"
+        onClick={handleStart}
+        className="w-full max-w-sm h-14 text-base font-semibold bg-primary hover:bg-primary/90 text-white rounded-2xl"
       >
         시작하기
       </Button>

@@ -29,7 +29,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen px-6 pt-8 pb-6 bg-white">
+    <div className="flex flex-col min-h-screen px-6 pt-8 pb-6 bg-gray-50">
       <h2 className="text-xl font-bold text-gray-900 mb-8">새 서비스 등록</h2>
       <div className="flex flex-col gap-6 flex-1">
         <div>
@@ -67,13 +67,13 @@ export default function RegisterPage() {
             />
             <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">원</span>
           </div>
-          <p className="text-xs text-blue-500 mt-2">입력하면 총 얼마나 아꼈는지 알려드려요!</p>
+          <p className="text-xs text-primary mt-2">입력하면 총 얼마나 아꼈는지 알려드려요!</p>
         </div>
       </div>
       <Button
         onClick={handleSubmit}
         disabled={!canSubmit || isPending}
-        className="w-full h-14 text-base font-semibold bg-blue-500 hover:bg-blue-600 text-white rounded-2xl mt-6 disabled:opacity-40"
+        className="w-full h-14 text-base font-semibold bg-primary hover:bg-primary/90 text-white rounded-2xl mt-6 disabled:opacity-40"
       >
         {isPending ? '등록 중...' : '등록하기'}
       </Button>

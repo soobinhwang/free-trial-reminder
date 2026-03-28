@@ -14,15 +14,15 @@ export default function ListPage() {
 
   return (
     <div className="flex flex-col min-h-screen px-6 pt-8 pb-24 bg-gray-50">
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex items-center justify-between mb-1">
         <h2 className="text-xl font-bold text-gray-900">이용 중인 서비스</h2>
         <span className="text-sm text-gray-400">{subscriptions.length}개</span>
       </div>
+      <p className="text-sm text-gray-400 mb-6">종료 3일 전에 토스로 알려드려요</p>
       {subscriptions.length === 0 ? (
         <div className="flex flex-col items-center justify-center flex-1 text-center py-20">
           <p className="text-4xl mb-4">🔔</p>
-          <p className="text-gray-500 text-base mb-1">아직 등록된 서비스가 없어요</p>
-          <p className="text-gray-400 text-sm">서비스 추가하면 종료 3일 전에 미리 알려드려요</p>
+          <p className="text-gray-500 text-base">아직 등록된 서비스가 없어요</p>
         </div>
       ) : (
         <div className="flex flex-col gap-3">
@@ -35,7 +35,7 @@ export default function ListPage() {
         <Button
           onClick={() => navigate('/register')}
           aria-label="새 서비스 추가"
-          className="w-full h-14 text-base font-semibold bg-blue-500 hover:bg-blue-600 text-white rounded-2xl"
+          className="w-full h-14 text-base font-semibold bg-primary hover:bg-primary/90 text-white rounded-2xl"
         >
           + 서비스 추가
         </Button>

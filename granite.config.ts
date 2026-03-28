@@ -4,7 +4,7 @@ export default defineConfig({
   appName: 'free-trial-reminder',
   brand: {
     displayName: '무료체험 알리미',
-    primaryColor: '#3182F6',
+    primaryColor: '#E55A1C',
     icon: '',
   },
   navigationBar: {
