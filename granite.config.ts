@@ -1,9 +1,9 @@
 import { defineConfig } from '@apps-in-toss/web-framework/config'
 
 export default defineConfig({
-  appName: 'free-trial-reminder',
+  appName: 'trial-reminder',
   brand: {
-    displayName: '무료체험 알리미',
+    displayName: '무료체험 해지 알림',
     primaryColor: '#E55A1C',
     icon: '',
   },

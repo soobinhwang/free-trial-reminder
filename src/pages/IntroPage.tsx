@@ -22,7 +22,7 @@ export default function IntroPage() {
         <span className="text-white text-3xl">🔔</span>
       </div>
       <h1 className="text-2xl font-bold text-gray-900 mb-3">
-        무료체험 종료 알리미
+        무료체험 해지 알림
       </h1>
       <p className="text-base text-gray-500 mb-2">
         까먹어서 돈 나가는 일, 이제 없애요.
